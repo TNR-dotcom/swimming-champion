@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="sc-build" content="8">
+<meta charset="utf-8"><meta name="sc-build" content="9">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Swimming Champion</title>
 <meta name="description" content="Seviyeni ve branşını seç, bip sesiyle depar taşından atla, hızlı bastıkça hızlı yüz. Telefonda ve bilgisayarda ücretsiz oynanır."><meta name="theme-color" content="#06213B"><link rel="icon" type="image/png" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="canonical" href="https://tnr-dotcom.github.io/swimming-champion/">
@@ -16,7 +16,7 @@
 html,body{height:100%;overflow:hidden;background:#06213B;color:var(--foam);font-family:var(--face);font-variant-numeric:tabular-nums;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:none}
 /* iPhone, ana ekrandan açılan sayfayı durum çubuğu kadar kısa başlatır (yan tutunca sağda boşluk kalır); kök 100vh olunca ekranın tamamına büyütür */
-@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}html.app,html.app body{height:100vh}
+@media (display-mode:standalone),(display-mode:fullscreen){html,html:not(.rot) body{height:100vh}}html.app,html.app:not(.rot) body{height:100vh}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
 /* ekran ölçüsü geç ya da eksik bildirilirse altta ve yanda boş şerit kalmasın */
 #sLevel,#sEvent,.panel{box-shadow:0 120px 0 var(--ink),120px 0 0 var(--ink),120px 120px 0 var(--ink)}#sSplash{box-shadow:0 0 0 160px rgba(4,24,44,.62)}
@@ -77,7 +77,7 @@ button:focus-visible{outline:3px solid var(--foam);outline-offset:2px}
 .who{position:absolute;bottom:calc(var(--e) + var(--sb));left:33%;transform:translateX(-50%);pointer-events:auto}
 /* ad etiketi ve ad yazma ekranı */
 .nmc{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border-radius:23px;background:var(--ink);font-size:21px;font-weight:800;line-height:1;white-space:nowrap}.nmc:hover{background:var(--line)}.nmc svg{width:19px;height:19px;fill:var(--lane);flex:none}.nmc.no{color:var(--lane)}.opt .nmc{background:var(--board)}
-#nm{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(3,16,32,.74);padding:calc(8px + var(--st)) calc(10px + var(--sr)) calc(8px + var(--sb)) calc(10px + var(--sl))}
+#nm{position:fixed;inset:0;z-index:20;display:grid;place-items:center;place-items:safe center;overflow:auto;background:rgba(3,16,32,.74);padding:calc(8px + var(--st)) calc(10px + var(--sr)) calc(8px + var(--sb)) calc(10px + var(--sl))}
 #nm section{width:min(720px,100%);background:var(--ink);border-radius:14px;padding:clamp(12px,calc(3.4*var(--vh)),30px) clamp(14px,calc(2.6*var(--vw)),32px)}
 #nm h2{font-size:clamp(28px,calc(6*var(--vh)),50px);line-height:1;font-weight:800;letter-spacing:-.02em}#nm p{font-size:18px;line-height:1.3;color:var(--mist);margin-top:4px}
 #nmI{display:block;width:100%;margin:clamp(8px,calc(2.2*var(--vh)),18px) 0;height:clamp(42px,calc(9*var(--vh)),62px);font:800 clamp(24px,calc(5*var(--vh)),34px)/1 var(--face);color:var(--ink);background:var(--foam);border:0;border-radius:8px;padding:0 16px;-webkit-user-select:text;user-select:text;outline:0}#nmI:focus,.touch #nmI{box-shadow:0 0 0 3px var(--lane)}#nmI::placeholder{color:#7B93A8}
@@ -285,7 +285,7 @@ q{quotes:none}#res .rec b{grid-row:1;font-size:25px;text-align:right}
 .framed.touch:not(.rot) #tap{bottom:calc(var(--e) + 46px)}
 /* telefon dik dursa da oyun yatay çizilir: sayfa 90 derece döner, ölçüler yer değiştirir */
 .rot{--vh:1vw;--vw:1vh;--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px);--sl:env(safe-area-inset-top,0px)}
-.rot body{overflow:visible;position:fixed;left:0;top:0;width:var(--H);height:var(--W);transform-origin:0 0;transform:translateX(var(--W)) rotate(90deg)}
+html.rot body{overflow:visible;position:fixed;left:0;top:0;width:var(--H);height:var(--W);transform-origin:0 0;transform:translateX(var(--W)) rotate(90deg)}
 .rot .screen,.rot .box,.rot .panel{touch-action:pan-x pan-y}
 .framed.touch:not(.rot) #sHome nav{margin-top:-14px}.rot.framed .bar{right:calc(var(--e) + 44px)}.rot.framed #tools{right:calc(var(--e) + 44px)}
 /* telefon: ana düğmeler hep görünür */
@@ -420,7 +420,7 @@ q{quotes:none}#res .rec b{grid-row:1;font-size:25px;text-align:right}
     const w=innerWidth||1,h=innerHeight||1,a=Math.max(screen.width||w,screen.height||h),b=Math.min(screen.width||w,screen.height||h),x=touch?2:0;
     const full=(v,m,S)=>{if(!touch)return Math.max(v,Math.min(m,v+60));const t=Math.max(v,Math.min(m,Math.max(S,v)));return S>t&&S-v<=140?S:t};        // ekran boyuna yakınsa hep ekranın sonuna kadar boya
     return{w,h,fw:full(w,Math.max(de.clientWidth,pr.offsetWidth),w>h?a:b)+x,fh:(touch?full(h,Math.max(de.clientHeight,pr.offsetHeight),h>w?a:b):Math.max(h,Math.min(Math.max(de.clientHeight,pr.offsetHeight),h)))+x}};
-  window.scRot=()=>{const w=innerWidth,h=innerHeight,n=touch&&!window.ScApp&&h>w&&w<=600;if(n){de.style.setProperty('--W',w+'px');de.style.setProperty('--H',h+'px')}
+  window.scRot=()=>{const w=innerWidth,h=innerHeight,n=touch&&!window.ScApp&&h>w&&w<=600;if(n){de.style.setProperty('--W',w+'px');de.style.setProperty('--H',h+'px')}const B=document.body;if(B){const s=B.style;if(n){s.setProperty('width',h+'px','important');s.setProperty('height',w+'px','important')}else if(s.height){s.removeProperty('width');s.removeProperty('height')}}
     if(n!==on){on=n;de.classList.toggle('rot',n);for(const[m,a,b]of M)m.mediaText=n?b:a}return n};
   de.classList.toggle('touch',touch);de.classList.toggle('app',navigator.standalone===true);scRot()})();
 </script>
@@ -447,7 +447,7 @@ q{quotes:none}#res .rec b{grid-row:1;font-size:25px;text-align:right}
 </defs></svg>
 
 <section id="sSplash" class="over"><svg class="logo" role="img" aria-label="Swimming Champion"><use href="#logo"/></svg>
-  <p id="ld">Havuz hazırlanıyor…</p><button id="start" hidden></button><p id="tip" hidden>Tam ekran için Paylaş simgesine, sonra Ana Ekrana Ekle'ye dokun</p><p id="ver">Sürüm 1.7</p></section>
+  <p id="ld">Havuz hazırlanıyor…</p><button id="start" hidden></button><p id="tip" hidden>Tam ekran için Paylaş simgesine, sonra Ana Ekrana Ekle'ye dokun</p><p id="ver">Sürüm 1.8</p></section>
 
 <section id="sHome" class="over" hidden>
   <svg class="logo" role="img" aria-label="Swimming Champion"><use href="#logo"/></svg>
@@ -1615,9 +1615,9 @@ function resize(){const ro=scRot(),b=scBox(),k=[b.w,b.h,b.fw,b.fh,ro,QI,dprOf()]
   if(MS>1){gl.bindFramebuffer(gl.FRAMEBUFFER,ms.f);gl.bindRenderbuffer(gl.RENDERBUFFER,ms.c);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,MS,CF_,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,ms.c);
     gl.bindRenderbuffer(gl.RENDERBUFFER,ms.d);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,MS,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,ms.d)}
   gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
-let rDue=false;const due=()=>{rDue=true},relay=()=>{due();for(const t of[80,300,700,1500])setTimeout(due,t)};      // tuval boyu yalnızca çizimin başında değişir; yoksa o kare siyah görünür
+let rDue=false;const due=()=>{rDue=true},relay=()=>{scRot();due();for(const t of[80,300,700,1500])setTimeout(()=>{scRot();due()},t)};      // tuval boyu yalnızca çizimin başında değişir; yoksa o kare siyah görünür
 for(const k of['resize','orientationchange','pageshow'])addEventListener(k,relay);for(const k of['fullscreenchange','webkitfullscreenchange','visibilitychange'])document.addEventListener(k,relay);
-window.visualViewport?.addEventListener('resize',relay);setInterval(due,900);resize();
+window.visualViewport?.addEventListener('resize',relay);setInterval(()=>{scRot();due()},900);resize();
 function setQ(i){QI=clamp(i,0,LAD.length-1);due();try{localStorage.setItem('sc.q',QI)}catch(e){}}
 const SHN=2048,shT=mkT(),shF=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,shT);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SHN,SHN,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
 for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,k,v);
