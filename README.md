@@ -13,7 +13,9 @@ Tarayıcıda oynanan 3 boyutlu yüzme yarışı oyunu.
 
 Oyun internete veri göndermez; en iyi derecelerin, altının ve donanımın yalnızca kendi cihazında saklanır.
 
-Rakipler hayalidir. Rekorlar: kadınlar ve erkekler, 50 m havuz, 22/12/2026 itibarıyla (kaynak: Wikipedia rekor listeleri). Marketteki ürünler hayalidir, hiçbir markayla bağlantısı yoktur.
+Orta, Zor ve Olimpik seviyedeki rakip isimleri gerçek yetişkin yüzücülerden esinlenir; yalnızca ad ve soyadın baş harfi yazılır. Kolay seviyedeki isimler uydurmadır. Yarış sonuçları, reaksiyon süreleri ve görünüşler kurgudur; oyunun bu sporcularla ya da federasyonlarla bağlantısı yoktur.
+
+Rekorlar: kadınlar ve erkekler, 50 m havuz, 22/12/2026 itibarıyla (kaynak: Wikipedia rekor listeleri). Marketteki ürünler hayalidir, hiçbir markayla bağlantısı yoktur.
 
 Tribün sesi: Freesound, CC0 (FlatHill 324756 ve 324892, AlaskaRobotics 221567 ve 221568).
 
