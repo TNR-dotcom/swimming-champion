@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="sc-build" content="7">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Swimming Champion</title>
 <meta name="description" content="Seviyeni ve branşını seç, bip sesiyle depar taşından atla, hızlı bastıkça hızlı yüz. Telefonda ve bilgisayarda ücretsiz oynanır."><meta name="theme-color" content="#06213B"><link rel="icon" type="image/png" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="canonical" href="https://tnr-dotcom.github.io/swimming-champion/">
@@ -48,6 +48,8 @@ button:focus-visible{outline:3px solid var(--foam);outline-offset:2px}
 .over button{pointer-events:auto}
 .logo{display:block;overflow:visible;aspect-ratio:5/2}
 #sSplash{display:grid;place-content:center;justify-items:center;gap:clamp(10px,calc(5*var(--vh)),44px);background:radial-gradient(90% 120% at 50% 42%,rgba(4,24,44,0) 30%,rgba(4,24,44,.62));pointer-events:auto;cursor:pointer}
+#lost{position:fixed;inset:0;z-index:99;border:0;background:#04152b;color:#fff;font:inherit;font-size:22px}
+#ver{position:absolute;right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 12px);font-size:15px;color:var(--mist)}
 #sSplash .logo{width:min(calc(74*var(--vw)),calc(132*var(--vh)),820px);filter:drop-shadow(0 14px 26px rgba(2,14,28,.5))}
 #ld,#start{font-size:clamp(20px,calc(4.6*var(--vh)),32px);font-weight:700;text-shadow:0 2px 12px rgba(2,16,30,.85);text-align:center}
 #start{padding:12px 26px;animation:puls 1.7s ease-in-out infinite}
@@ -328,7 +330,7 @@ q{quotes:none}#res .rec b{grid-row:1;font-size:25px;text-align:right}
 #dl{display:flex;justify-content:space-between;gap:10px;font-size:16px;line-height:26px;padding:0 14px 0 12px;background:#04122A;color:#C7DCEF;white-space:nowrap}#dl:empty{display:none}#dl b{color:#FF8278}#dl.up b{color:#3BE08F}
 #stand{position:absolute;left:var(--e);top:calc(var(--e) + 131px);width:var(--lw);height:calc(var(--rh)*5)}
 #stand div{position:absolute;left:0;right:0;top:0;height:calc(var(--rh) - 2px);line-height:calc(var(--rh) - 2px);display:flex;font-size:calc(var(--rh)*.60);color:#fff;transform:translateY(calc(var(--rh)*var(--k,0)));transition:transform .34s cubic-bezier(.3,.8,.3,1);padding-right:12px;white-space:nowrap}
-#stand i{flex:none;width:var(--rh);font-style:normal;text-align:center;background:var(--wh);color:#071B3B;margin-right:10px}#stand em{font-style:normal;color:#7FC4EE;margin-right:9px}#stand em:empty{display:none}#stand span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#stand u{text-decoration:none;color:#CFE2F3;padding-left:8px}
+#stand i{flex:none;width:var(--rh);font-style:normal;text-align:center;background:var(--wh);color:#071B3B;margin-right:10px}#stand em{font-style:normal;color:#7FC4EE;margin-right:9px}#stand em:empty{display:none}#stand .lng{font-size:.84em;letter-spacing:-.025em}#stand span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#stand u{text-decoration:none;color:#CFE2F3;padding-left:8px}
 #stand .me{z-index:1;background:var(--tg);color:#071B3B}#stand .me i{background:#071B3B;color:var(--tg)}#stand .me em,#stand .me u{color:#071B3B}#stand .fin u{color:#fff}#stand .me.fin u{color:#071B3B}
 #tags{position:fixed;inset:0}
 #tags span{position:absolute;left:0;top:0;display:flex;font-size:15px;line-height:22px;height:22px;background:rgba(6,24,51,.9);color:#fff;white-space:nowrap;will-change:transform;padding-right:9px}
@@ -409,7 +411,7 @@ q{quotes:none}#res .rec b{grid-row:1;font-size:25px;text-align:right}
 </defs></svg>
 
 <section id="sSplash" class="over"><svg class="logo" role="img" aria-label="Swimming Champion"><use href="#logo"/></svg>
-  <p id="ld">Havuz hazırlanıyor…</p><button id="start" hidden></button></section>
+  <p id="ld">Havuz hazırlanıyor…</p><button id="start" hidden></button><p id="ver">Sürüm 1.6</p></section>
 
 <section id="sHome" class="over" hidden>
   <svg class="logo" role="img" aria-label="Swimming Champion"><use href="#logo"/></svg>
@@ -583,7 +585,7 @@ function planOf(st,D){const N=D/50;if(D<=200)return[...Array(N).keys()];if(st===
 const strokeAt=(ev,n)=>ev.st==='im'?['fly','bk','br','fr'][Math.min(3,Math.floor(n/(ev.D/50)*4))]:ev.st;
 const fmt=t=>{const c=Math.round(t*100),m=Math.floor(c/6000),s=(c%6000)/100;return m?m+':'+s.toFixed(2).padStart(5,'0'):s.toFixed(2)};
 const evName=e=>e.D+' m '+STN[e.st].toLocaleLowerCase('tr');
-let pb={};try{pb=JSON.parse(localStorage.getItem('sc.pb'))||{}}catch(e){}
+let pb={};try{const o=JSON.parse(localStorage.getItem('sc.pb'));if(o&&typeof o==='object'&&!Array.isArray(o))for(const k in o)if(typeof o[k]==='number'&&o[k]>5&&o[k]<9e3)pb[k]=o[k]}catch(e){}      // bozuk kayıt oyunu durdurmasın
 const pbKey=e=>(PL.sex==='k'?'k.':'')+e.st+e.D;            // kadın ve erkek dereceleri ayrı tutulur
 
 /* ---- bir yüzücünün fiziği (sen ve rakipler aynı kurallarla yüzersiniz) ---- */
@@ -874,7 +876,7 @@ function arm(B,i,w,pole,hd,k=.6){const J=B.J,F=B.Rc[2],s0=J[3+i],sh=add(s0,F,.05
 function legF(B,i,a,k,ab=0,ft=0){                     // a kalça bükümü, k diz bükümü, ft ayak çekik (0 sivri)
   const R=B.Rp,g=i?-1:1,J=B.J,D=(x,o)=>nrm(add(add([R[2][0]*-cos(x),R[2][1]*-cos(x),R[2][2]*-cos(x)],R[1],-sin(x)),R[0],g*o));
   J[11+i]=add(J[9+i],D(a,ab),LT);J[13+i]=add(J[11+i],D(a-k,ab*.4),LS);J[15+i]=add(J[13+i],D(a-k+ft*1.55-.16*(1-ft),ab*.4),.2)}
-function legT(B,i,an,pole,toe){const J=B.J,[k,q]=ik(J[9+i],an,LT,LS,pole);J[11+i]=k;J[13+i]=q;J[15+i]=add(q,toe?nrm(toe):nrm(sub(q,k)),.2)}
+function legT(B,i,an,pole,toe,kt=1){const J=B.J,[k,q]=ik(J[9+i],an,LT,LS,pole),d=nrm(sub(q,k));J[11+i]=k;J[13+i]=q;J[15+i]=add(q,toe?kt<1?nrm(lrp(d,nrm(toe),kt)):nrm(toe):d,.2)}
 const place=(J,R,c)=>({J:J.map(p=>mulF(R,p)),c});
 
 /* ================= yüzüş tekniği =================
@@ -941,8 +943,8 @@ function strokePose(s,st,ev){
     const cs=cos(base),to=seg(.75-rem,0,.6)*(kind==='flip'?1:0),str=fr&&D<=50?(s.lane%2?.85:.45):0,TT_=FRT(D);
     for(let i=0;i<2;i++){const q=p+(i?.5:0),g=(i?-1:1)*(fr?1:(over<.5?-1:1)*abs(cs));
       const hold=i===1&&ps<.40;let u=hold?.06:fr?warp(q,TT_,FRU):q;u-=Math.floor(u);let w=AR[st](u);w=[g*w[0],w[1]+str*.24*bump(u,.84,.13),w[2]];
-      let pole=fr?(u<.60?[g*.8,.9,0]:[g*mix(.55,1,str),mix(1,.25,str),-.15]):(u>.05&&u<.62?[g*.35,-1,-.25]:[g,-.15,0]);
-      if(over>0){const cr=i===0?[g*.12,-.30*sin(PI*over),mix(1.0,-.08,seg(over,.35,1))]:[g*.18,-.08,-.10];w=lrp(w,cr,over)}
+      let pole=fr?(u<.60?[g*.8,.9,0]:[g*mix(.55,1,str),mix(1,.25,str),-.15]):lrp([g,-.15,0],[g*.35,-1,-.25],seg(u,.02,.08)*(1-seg(u,.58,.65)));
+      if(over>0){pole=lrp(pole,[(i?-1:1)*.7,-.75,-.15],seg(over,.04,.38)*(1-.6*seg(over,.75,1)));const cr=i===0?[g*.12,-.30*sin(PI*over),mix(1.0,-.08,seg(over,.35,1))]:[g*.18,-.08,-.10];w=lrp(w,cr,over)}
       if(reach>0&&i===lead)w=lrp(w,[g*.13,fr?-.02:-.03,1.05],reach);
       if(to>0)w=lrp(w,[g*.17,-.06,-.08],to);
       const hd=fr?(u>.18&&u<.52?[0,-1,.10]:u>=.52&&u<.69?[0,-.6,-1]:u>.69&&u<.9?[0,-.6,.6]:null):(u>.18&&u<.46?[g*.7,-.35,-.4]:u>=.46&&u<.6?[0,-1,-.3]:null);arm(B,i,w,pole,hd,.55)}
@@ -965,7 +967,7 @@ function strokePose(s,st,ev){
     B=headTo(bodyAt(mix(q[0],-.16,reach),mix(q[1],-.14,reach),q[2]*(1-reach),0,0,Y0.br),q[3]*(1-reach),q[4]*(1-reach),.215-.022*seg(q[0],-.05,.18));
     for(let i=0;i<2;i++){const g=i?-1:1;let w=AR.br(u);w=[g*w[0],w[1]-Y0.br,w[2]];if(reach)w=lrp(w,[g*.10,.02,1.05],reach);
       arm(B,i,w,x>.05&&x<.34?[g,.75,0]:x<.55&&x>=.34?[g*.7,-1,-.2]:[g,.2,0],x>.14&&x<.32?[0,-1,.2]:null,.5);
-      const l=LEGBR(u),out=pbump(x,.575,.10),fl=x>.44&&x<.69;legT(B,i,[g*l[0],l[1]-Y0.br,l[2]],[g*(.30+.55*out),-1,.1],fl?[g*(.35+1.4*out),-.5,-.35]:null)}
+      const l=LEGBR(u),out=pbump(x,.575,.10),fl=seg(x,.42,.51)*(1-seg(x,.64,.75));legT(B,i,[g*l[0],l[1]-Y0.br,l[2]],[g*(.30+.55*out),-1,.1],[g*(.35+1.4*out),-.5,-.35],fl)}
     zo=.12*sin(T*(u-.62));
   }
   return{B,zo};
@@ -979,7 +981,7 @@ function underPose(s,st){
     for(let i=0;i<2;i++){const g=i?-1:1,a=[[STREAM[0],STREAM[1],STREAM[2]],[.34,-.10,.84],[.26,-.30,.42],[.15,-.12,.02],[.16,-.05,-.10]],x=pull*4,j=Math.min(3,Math.floor(x));let w=lrp(a[j],a[j+1],x-j);
       if(rec>0){const q=[[.16,-.05,-.10],[.07,-.17,.20],[.05,-.15,.60],STREAM],y=rec*3,k=Math.min(2,Math.floor(y));w=lrp(q[k],q[k+1],y-k)}
       arm(B,i,[g*w[0],w[1],w[2]],rec>0?[g*.7,-1,0]:[g,.6,0]);
-      if(lg>0||wh>0)legT(B,i,[g*mix(.07,.17,lg)+g*.2*wh,.02+.10*lg,mix(-.985,-.48,lg)],[g*(.35+.5*wh),-1,0],[g*(.3+wh),-.45,-.35]);else legF(B,i,.05+.35*dk,.05+.25*bump(f,.24,.07),.02)}
+      if(lg>0||wh>0)legT(B,i,[g*mix(.07,.17,lg)+g*.2*wh,.02+.10*lg,mix(-.985,-.48,lg)],[g*(.35+.5*wh),-1,0],[g*(.3+wh),-.45,-.35],Math.max(lg,wh));else legF(B,i,.05+.35*dk,.05+.25*bump(f,.24,.07),.02)}
   }else{                                                 // dalga göğüsten ayağa büyüyerek gider: omuz ~3, kalça ~7, ayak ~25 cm
     const am=seg(s.a,.10,.45),u=s.kph,w=2*PI*(u-.44),yh=.062*am*cos(w),ys=-.022*am*cos(w+.6);B=bodyAt(ys+.01,yh,.10*am*sin(w),-.14-.05*am*cos(w+.3),0,0);
     for(let i=0;i<2;i++){const g=i?-1:1;arm(B,i,[g*STREAM[0],STREAM[1]+ys*.8,STREAM[2]],[g,.35,0]);kickLeg(B,i,u,.92*am,B.pp,-.08*am-.08*(1-am),-.01,false)}
@@ -1004,10 +1006,10 @@ function turnPose(s,ev,dir,wall){                       // dir: yeni yön
       legT(B,i,lrp(A,t,plant),[g*.12,-1,.1],invF(R,side?[-R[1][0]*1,-R[1][1]*.6,0]:[0,k==='flip'||toBk?1:-1,0]));B.J[11+i]=lrp(Kn,B.J[11+i],plant)}
     const up=seg(e,.46,.70),S=[g*STREAM[0],STREAM[1],STREAM[2]];let w,pole=[g,.3,-.1];
     if(k==='flip'){w=lrp([g*.17,-.06,-.08],[g*.26,-.34,.42],seg(e,.18,.48));w=lrp(w,S,up);pole=[g,-.3,-.4]}
-    else{const wp=loc([s.x-o*g*.13*(k==='bucket'?-1:1),.03,wall-o*.19]),first=i===0;
+    else{const wp=loc([s.x-o*g*.13*(k==='bucket'?-1:1),.03,wall-o*.19]),first=i===(k==='bucket'?s.ld||0:0);
       if(k==='bucket')w=lrp(first?wp:[g*.18,-.1,-.05],[g*.28,-.3,.35],first?seg(e,.16,.40):seg(e,.1,.4));
-      else w=first?lrp(wp,[g*.22,-.26,.20],seg(e,.12,.34)):lrp(wp,[g*.20,.05,.95],seg(e,.40,.62));                     // bir kol karına, diğeri başın üstünden
-      w=lrp(w,S,first||k==='bucket'?seg(e,.5,.76):seg(e,.58,.80))}
+      else w=first?lrp(wp,[g*.22,-.26,.20],seg(e,.12,.34)):lrp(wp,[g*.20,.05,.95],seg(e,.36,.68));                     // bir kol karına, diğeri başın üstünden
+      w=lrp(w,S,first||k==='bucket'?seg(e,.5,.76):seg(e,.56,.84))}
     arm(B,i,w,pole)}
   return place(B.J,R,c);
 }
@@ -1057,8 +1059,8 @@ function targetPose(s,ev){
     if(st==='bk'){                                       // eller tutamaktan ayrılır, kollar baş üstünden savrulur, kalça yükselir, gövde yay olur
       const P=DIVE.bk,F=flight(P,0),e=Math.pow(q,1.35),m0=b0[20],M=lrp(m0,[0,P.M0[0],P.M0[1]],e);M[1]+=.10*sin(PI*q);
       const cp=mix(1.50,P.cp,seg(q,.10,1)),pp=mix(1.15,P.pp,seg(q,.15,1)),B=torso(M,[cp,PI,0],[pp,PI,0],[mix(1.5,.42,seg(q,.05,.8)),PI,0]);
-      for(let i=0;i<2;i++){const g=i?-1:1,sw=seg(q,.22,.98),a=mix(-1.9,P.ar-cp,sw),h=[-g*.20,.50,.16],hd=add(B.J[1],[-g*mix(.42,.16,sw)*1,sin(cp+a),cos(cp+a)],.48),w=lrp(h,hd,seg(q,.16,.42));w[0]=-g*mix(.20,mix(.40,.16,sw),seg(q,.16,.6));
-        arm(B,i,w,[-g,-.4,.2],seg(q,.16,.42)<.5?[0,.1,-1]:[0,sin(cp+a),cos(cp+a)],.6);const toe=[-g*.11,-.10,.0],an=add(toe,lrp([0,.02,.10],[0,.2*sin(P.lp),.2*cos(P.lp)],q));legT(B,i,an,[-g*.25,1,.25],sub(toe,an))}
+      for(let i=0;i<2;i++){const g=i?-1:1,sw=seg(q,.12,1),a=mix(-1.9,P.ar-cp,sw),h=[-g*.20,.50,.16],hd=add(B.J[1],[-g*mix(.42,.16,sw)*1,sin(cp+a),cos(cp+a)],.48),w=lrp(h,hd,seg(q,.10,.58));w[0]=-g*mix(.20,mix(.40,.16,sw),seg(q,.10,.6));
+        arm(B,i,w,[-g,-.4,.2],(h2=>[0,sin(h2),cos(h2)])(mix(-3.24,cp+a,seg(q,.10,.72))),.6);const toe=[-g*.11,-.10,.0],an=add(toe,lrp([0,.02,.10],[0,.2*sin(P.lp),.2*cos(P.lp)],q));legT(B,i,an,[-g*.25,1,.25],sub(toe,an))}
       const J=B.J.map((p,i)=>lrp(b0[i],p,seg(q,0,.30))),c=[0,mix(M[1],F.c[1],1)*0+M[1]-.14*sin(cp),M[2]-.14*cos(cp)];return{J:J.map(p=>sub(p,c)),c:[x,c[1],c[2]]}}
     const P=DIVE.fr,e=Math.pow(q,1.7),m0=b0[20],M=lrp(m0,[0,P.M0[0],P.M0[1]],e);M[1]+=.035*sin(PI*q);
     const cp=mix(-.36,P.cp,seg(q,.05,.75)),pp=mix(-.20,P.pp,seg(q,.15,1)),B=torso(M,[cp,0,0],[pp,0,0],[q<.6?mix(-1.0,-.05,seg(q,.05,.55)):mix(-.05,-.22,seg(q,.6,1)),0,0]);
@@ -1078,10 +1080,10 @@ function targetPose(s,ev){
       const wx=bk?-g:g,h0=loc([x+(R[0][0]*wx)*(two?st==='br'?.10:.15:.13),mix(two?-.06:-.05,.02,v),wall-o*mix(.185,.075,ease((T-.10)/.5))]),side=L([g*.20,-.10,mix(-.06,.22,v)]);
       w=lrp(hold?h0:side,w,Math.max(face,up));arm(B,i,w,hold&&face<.5?[wx,-.35*(bk?-1:1),-.3]:L([g,.2,-.6]),hold?invF(R,[0,mix(.0,1,ease((T-.15)/.4)),o*mix(1,.15,ease((T-.15)/.4))]):null,.75*(1-face));
       const k=ease((T-.2)/.9);legF(B,i,mix(.06,.35+.2*sin(sw),k)*(bk?1-1.0*(1-face)*k:1),mix(.10,.5+.25*cos(sw),k),.02+.05*k,.12*k)}
-    const P=place(B.J,R,c);if(!s.tJ)s.tJ=s.J?s.J.map(p=>p.slice()):P.J;const k=ease(T/.28);return{J:P.J.map((p,i)=>lrp(s.tJ[i],p,k)),c}}
+    const P=place(B.J,R,c);if(!s.tJ)s.tJ=s.J?s.J.map(p=>sub(add(p,s.c),c)):P.J;const k=ease(T/.28);return{J:P.J.map((p,i)=>lrp(s.tJ[i],p,k)),c}}
   if(s.mode==='turn')return turnPose(s,ev,dir,s.n%2?50:0);
   if(s.mode==='under'){
-    const B=underPose(s,st),base=st==='bk'?PI:0,r0=s.n?s.r0:base,dr=wrap(base-r0),roll=r0+dr*ease(s.a/(abs(dr)>2?1.0:.55)),pitch=clamp((s.yT-s.y)*.55,-.28,.30)-(s.n?0:(st==='bk'?.12:.23)*Math.exp(-s.a*3.5));
+    const B=underPose(s,st),base=st==='bk'?PI:0,r0=s.n?s.r0:base,dr=wrap(base-r0),roll=r0+dr*ease(s.a/(abs(dr)>2?1.0:.55)),pitch=(s.pt??clamp((s.yT-s.y)*.55,-.28,.30))-(s.n?0:(st==='bk'?.12:.23)*Math.exp(-s.a*3.5));
     return place(B.J,rot(dir,pitch,roll),[x,s.y,z])}
   const{B,zo}=strokePose(s,st,ev);return place(B.J,rot(dir,st==='fr'?.02:st==='bk'?.03:0,0),[x,s.y,z+dir*zo]);
 }
@@ -1091,16 +1093,28 @@ function cadAt(s,st,ev,dt){
   const tw=(rem-(flip?.7:.12))/Math.max(.4,s.vz||1.6),n=tw*s.cad;if(tw<.03||n>2.3)return s.cad;
   const T=al?flip?.26:.05*(st==='fr'?FRT(D)[1]/.25:1)+.01:st==='fly'?.05/.20*FLT(D)[1]:mix(BRTT(D)[2],BRTT(D)[3],.85),m=al?.5:1,e=s.ph+n,g=T+Math.round((e-T)/m)*m;
   return s.cad*clamp((g-s.ph)/n,.62,1.5)}
+/* el ve ayak duvarın içine girmez: avuç dayanınca parmaklar duvar boyunca yukarı döner */
+function wallStop(s){
+  const m=s.mode;if(m!=='turn'&&m!=='done'&&!(m==='swim'&&(s.n+1)*50-s.d<1.5))return;
+  const w=(m==='done'?s.N:m==='turn'?s.n:s.n+1)%2?50:0,o=w?1:-1,L=o*(w-s.c[2]);                 // L: gövde merkezinden duvara uzaklık (o yönünde)
+  for(const[a,b,ra,rb]of[[7,18,.035,.016],[8,19,.035,.016],[13,15,.045,.03],[14,16,.045,.03]]){const A=s.J[a],B=s.J[b],za=o*A[2],zb=o*B[2],la=L-ra,lb=L-rb;if(za<=la&&zb<=lb)continue;
+    const h=sub(B,A),l=len(h);if(za>la)A[2]=o*la;const z=Math.min(o*A[2]+Math.max(0,o*h[2]),lb),dz=z-o*A[2],r=Math.sqrt(Math.max(0,l*l-dz*dz)),q=Math.hypot(h[0],h[1]),up=a<9?1:Math.sign(h[1])||1,f=q>.02?r/q:0;
+    B[2]=o*z;B[0]=A[0]+h[0]*Math.min(1,f);B[1]=A[1]+up*Math.sqrt(Math.max(0,r*r-(B[0]-A[0])**2))}}
 function animate(s,dt,ev){                             // dt: gerçek zaman
   const st=strokeAt(ev,Math.min(s.n,s.N-1));
   if(s.mode==='swim'){if(s.pm!=='swim'){s.ph=s.ph0=Math.floor(s.ph)+1+(st==='br'?.0:st==='fly'?.10:.12);s.vz=0}s.ph+=dt*cadAt(s,st,ev,dt)}s.pd=s.d;
-  s.kph+=dt*2.35*(s.kk||1);s.pm=s.mode;
+  s.kph+=dt*2.35*(s.kk||1);const was=s.pm;s.pm=s.mode;
   const brk=s.n?BRT[st]:BRK[st],inl=s.d-s.n*50;
   s.yT=s.mode==='under'?(inl>brk-2.6?-.22:s.n?-.70:-.90):Y0[st];
   if(s.mode==='turn')s.y=-.56;else if(s.mode==='air')s.y=st==='bk'?-.44:-.60;else s.y+=(s.yT-s.y)*(1-Math.exp(-dt*(s.mode==='under'?2.4:6)));
+  if(s.mode==='under'){const a=clamp((s.yT-s.y)*.55,-.28,.30);s.pt=was==='under'&&s.pt!=null?s.pt+(a-s.pt)*(1-Math.exp(-dt*5)):a}else s.pt=null;
   s.set+=(s.setT-s.set)*(1-Math.exp(-dt*6.5));
   const t=targetPose(s,ev),k=s.J?1-Math.exp(-dt*(s.mode==='block'?14:s.mode==='done'?9:s.mode==='turn'?24:s.mode==='under'&&!s.n&&s.a<.35?11:30)):1;
-  s.J=s.J?s.J.map((p,i)=>lrp(p,t.J[i],k)):t.J.map(p=>p.slice());s.c=t.c;
+  /* bir bölümden ötekine geçerken aradaki fark birden kapanmaz, kısa sürede erir: kol ve bacaklar atlamaz */
+  const TB={swim:.34,turn:.20,under:.18}[s.mode];if(!s.J||!TB)s.of=null;else if(was!==s.mode&&was){s.of=s.J.map((p,i)=>sub(add(p,s.c),add(t.J[i],t.c)));s.ot=0}
+  if(s.of){s.ot+=dt;const h=1-ease(s.ot/TB);if(h<=0)s.of=null;else t.J=t.J.map((p,i)=>add(p,s.of[i],h))}
+  if(s.J&&s.c&&(TB||s.mode==='done')&&was!==s.mode)s.J=s.J.map(p=>sub(add(p,s.c),t.c));
+  s.J=s.J?s.J.map((p,i)=>lrp(p,t.J[i],k)):t.J.map(p=>p.slice());s.c=t.c;wallStop(s);
   const f=s.mode==='swim'?1:s.mode==='under'?(s.y>-.32?.5:0):s.mode==='turn'?.30:s.mode==='done'?.10:0;s.foam+=(f*s.fk-s.foam)*(1-Math.exp(-dt*4));
   const vw=s.mode==='swim'?({fr:1,bk:.85,fly:.95,br:.62})[st]*clamp((s.v||1.6)/1.75,.6,1.12)**2:s.mode==='under'&&s.y>-.32?.35:0;s.wv=(s.wv||0)+(vw-(s.wv||0))*(1-Math.exp(-dt*(vw?2.2:7)));s.sp+=dt;
 }
@@ -1819,7 +1833,7 @@ function newRace(old){                               // old: çıkış baştan v
   drops=[];cam.snap=true;mode='race';show();
   const T_=(PL.sex==='k'?'Kadınlar ':'Erkekler ')+evName(ev);$('evn').textContent=T_;$('evd').textContent=L.n;$('evd').style.setProperty('--lc',lv===2?'#C98A00':L.c);$('ck').textContent='0.0';$('ck').className='';$('dl').textContent='';$('dsN').textContent='0';$('dsT').textContent=ev.D+' m';$('laps').style.cssText=`--n:${ev.D<=400?ev.D/50:ev.D/100};--p:0%`;
   $('list').innerHTML=`<p class="tt"><b>${T_}</b><i style="--lc:${lv===2?'#C98A00':L.c}">Final</i></p>`+sw.map(s=>`<div class="w pl${s.me?' me':''}"><b>${s.lane}</b><em>${s.cc}</em><span>${upN(s)}</span></div>`).join('')+`<p class="rc">${['D','T'].map(k=>`<span>${RN[k]}</span><b>${rec[k][0]}</b><i>${rec[k][1]}</i>`).join('')}</p>`;
-  $('tags').innerHTML=sw.map(s=>`<span class="${s.me?'me':''}"><i>${s.lane}</i>${upN(s)}</span>`).join('');$('stand').innerHTML=sw.map(s=>`<div class="pl${s.me?' me':''}"><i></i><em>${s.cc}</em><span>${upN(s)}</span><u></u></div>`).join('');
+  $('tags').innerHTML=sw.map(s=>`<span class="${s.me?'me':''}"><i>${s.lane}</i>${upN(s)}</span>`).join('');$('stand').innerHTML=sw.map(s=>`<div class="pl${s.me?' me':''}"><i></i><em>${s.cc}</em><span${s.name.length+(s.cc?4:0)>15?' class="lng"':''}>${upN(s)}</span><u></u></div>`).join('');
   const an=v=>`rotate(${(-135+270*clamp(v/mx,0,1)).toFixed(1)} 60 60)`;$('tpA').setAttribute('transform',an(R.need));$('tpB').setAttribute('transform',an(R.needR));
   whistle(.12,.5);whistle(.12,.75);whistle(.12,1);whistle(.12,1.25);whistle(1.1,2.1);call('','');board(true)}
 function demo(){const e=ev;ev={st:'fr',D:100000};const sw=[];for(let l=1;l<=5;l++)sw.push(swimmer(l,{mode:'swim',d:8+rnd(0,2.5),y:-.088,wet:1,vs:1.75+rnd(-.03,.03),name:'',cad:rnd(.76,.86),v:1.7,gl:3}));R={sw,me:sw[2],demo:true,ev,k:1,t:0,flash:0,rate:0,ph:'demo'};ev=e;cam.snap=true;board(true)}
@@ -2151,7 +2165,10 @@ addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);try{ac&&(document.hidden?ac.suspend():wake())}catch(e){}});if(!touch)addEventListener('blur',()=>pause(true));
 for(const k of['touchend','click'])addEventListener(k,wake,{passive:true});
 $('tap').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});for(const k of['gesturestart','dblclick'])addEventListener(k,e=>{if(touch)e.preventDefault()},{passive:false});
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();pause(true);document.body.insertAdjacentHTML('beforeend','<p class="box" style="z-index:9;font-size:20px">Telefon oyunu arka planda kapattı. Sayfayı yenileyip yeniden başla.</p>')});cv.addEventListener('webglcontextrestored',()=>location.reload());
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();pause(true);if($('lost'))return;
+  // görüntü bellekten atıldı: ekrana dönülünce kendiliğinden, olmazsa dokununca yeniden açılır (kayıtlar durur)
+  document.body.insertAdjacentHTML('beforeend','<button id="lost">Görüntü kapandı. Yeniden açmak için dokun</button>');$('lost').onclick=()=>location.reload();
+  const again=()=>{if(!document.hidden)setTimeout(()=>{if(!document.hidden)location.reload()},1500)};document.addEventListener('visibilitychange',again);again()});cv.addEventListener('webglcontextrestored',()=>location.reload());
 /* Android tarayıcısında ilk dokunuşta gerçek tam ekran ve yatay kilit. Oyuncu iki kez çıkarsa bir daha zorlanmaz */
 let fsOut=0;const fsOK=touch&&!window.ScApp&&window===window.top&&/Android/i.test(navigator.userAgent)&&document.fullscreenEnabled;
 addEventListener('click',()=>{if(!fsOK||document.fullscreenElement||fsOut>1||mode==='race'||mode==='ceremony')return;
