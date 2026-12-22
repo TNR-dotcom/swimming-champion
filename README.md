@@ -16,3 +16,5 @@ Oyun internete veri göndermez; en iyi derecelerin, altının ve donanımın yal
 Rakipler hayalidir. Rekorlar: kadınlar ve erkekler, 50 m havuz, 22/12/2026 itibarıyla (kaynak: Wikipedia rekor listeleri). Marketteki ürünler hayalidir, hiçbir markayla bağlantısı yoktur.
 
 Tribün sesi: Freesound, CC0 (FlatHill 324756 ve 324892, AlaskaRobotics 221567 ve 221568).
+
+Çıkış sesleri: bip, gerçek bir yarış kaydından (Freesound, CC0, hz37 396450); "Take your marks" Piper konuşma programının "john" sesiyle üretildi (kamu malı LibriVox kayıtları).
