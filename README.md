@@ -9,9 +9,11 @@ Tarayıcıda oynanan 3 boyutlu yüzme yarışı oyunu.
 - "Take your marks" komutundan sonra bip sesini bekle. Erken basan diskalifiye olur.
 - Bilgisayarda boşluk tuşuna, telefonda yüzme düğmesine ne kadar hızlı basarsan o kadar hızlı yüzersin.
 - Yarışlardan altın kazan, markette mayo, bone ve gözlük al. Gerçek para yoktur; tam donanım hızı en çok %0,9 artırır.
+- İstersen adını yaz; yarışta, skor tabelasında ve kürsüde o ad görünür.
+- Yarış bitince önce skor tabelası, ardından madalya töreni gelir.
 - Telefonda oyun yatay oynanır.
 
-Oyun internete veri göndermez; en iyi derecelerin, altının ve donanımın yalnızca kendi cihazında saklanır.
+Oyun internete veri göndermez; yazdığın ad, en iyi derecelerin, altının ve donanımın yalnızca kendi cihazında saklanır.
 
 Orta, Zor ve Olimpik seviyedeki rakip isimleri gerçek yetişkin yüzücülerden esinlenir; yalnızca ad ve soyadın baş harfi yazılır. Kolay seviyedeki isimler uydurmadır. Yarış sonuçları, reaksiyon süreleri ve görünüşler kurgudur; oyunun bu sporcularla ya da federasyonlarla bağlantısı yoktur.
 
